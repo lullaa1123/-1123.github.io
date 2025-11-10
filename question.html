@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第X关 / 共10关</title>
+<style>
+body{margin:0;padding:16px 20px;font-family:"PingFang SC",sans-serif;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;}
+.level{font-size:14px;color:#FF6B8B;font-weight:bold;margin-bottom:16px;display:flex;align-items:center;}
+.level::before{content:"";width:1px;height:16px;background:#FF6B8B;margin-right:8px;}
+.illustration{width:100%;height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.illustration img{max-width:100%;max-height:100%;object-fit:contain;}
+.question{font-size:18px;color:#333;font-weight:bold;text-align:center;line-height:1.5;margin-bottom:24px;}
+.options{display:flex;flex-direction:column;gap:12px;margin-bottom:16px;}
+.option{width:100%;height:60px;background:#fff;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.05);display:flex;align-items:center;padding:0 20px;box-sizing:border-box;cursor:pointer;}
+.option.selected{border-left:4px solid #FF6B8B;}
+.option-circle{width:24px;height:24px;border-radius:50%;border:2px solid #DDD;margin-right:12px;display:flex;align-items:center;justify-content:center;}
+.option.selected .option-circle{background:#FF6B8B;border-color:#FF6B8B;color:#fff;content:"✓";}
+.option-text{font-size:16px;color:#666;}
+.option.selected .option-text{color:#FF6B8B;font-weight:bold;}
+.tip{font-size:14px;color:#999;margin-bottom:24px;opacity:0;}
+.tip.show{opacity:1;}
+.btn-group{display:flex;gap:16px;}
+.btn{flex:1;height:44px;border-radius:22px;font-size:16px;border:none;cursor:pointer;}
+.reset-btn{background:#fff;border:1px solid #DDD;color:#999;}
+.next-btn{background:linear-gradient(#FF6B8B,#FF85A2);color:#fff;font-weight:bold;opacity:0.6;pointer-events:none;}
+.next-btn.active{opacity:1;pointer-events:auto;}
+.btn:active{transform:scale(0.95);}
+</style>
+</head>
+<body>
+<div class="level" id="level">📌 第1关 / 共10关</div>
+<div class="illustration">
+<img id="illustration" src="https://via.placeholder.com/300x200?text=场景插画" alt="题目插画">
+</div>
+<div class="question" id="question">周末早晨自然醒，你睁开眼第一件事更可能是？</div>
+<div class="options" id="options">
+<div class="option" onclick="selectOption(this,'A')"><div class="option-circle"></div><div class="option-text">A. 翻个身继续睡，世界与我无关</div></div>
+<div class="option" onclick="selectOption(this,'B')"><div class="option-circle"></div><div class="option-text">B. 摸手机刷5分钟消息，再决定起不起</div></div>
+<div class="option" onclick="selectOption(this,'C')"><div class="option-circle"></div><div class="option-text">C. 立刻坐起来，开始规划今天要做的事</div></div>
+</div>
+<div class="tip" id="tip">💡 起床姿势藏着你的生活节奏呀～</div>
+<div class="btn-group">
+<button class="btn reset-btn" onclick="resetOption()">重新选</button>
+<button class="btn next-btn" id="nextBtn" onclick="goNext()">下一关</button>
+</div>
+
+<script>
+// 题目数据
+const questions = [
+{num:1,title:"周末早晨自然醒，你睁开眼第一件事更可能是？",options:["A. 翻个身继续睡，世界与我无关","B. 摸手机刷5分钟消息，再决定起不起","C. 立刻坐起来，开始规划今天要做的事"],tip:"💡 起床姿势藏着你的生活节奏呀～",img:"https://via.placeholder.com/300x200?text=起床场景"},
+{num:2,title:"朋友约你去全是陌生人的聚会，你的第一反应是？",options:["A. 婉拒，人多的地方让我有点累","B. 犹豫一下，但为了朋友还是会去","C. 开心答应，终于能认识新朋友了"],tip:"💡 社交能量值已加载完毕～",img:"https://via.placeholder.com/300x200?text=聚会场景"},
+{num:3,title:"吃到一道超难吃的菜，你会？",options:["A. 默默放下筷子，假装吃饱了","B. 吐槽两句“有点怪”，但还是勉强吃几口","C. 直接问老板：“这菜是不是忘放盐了？”"],tip:"💡 面对难吃的菜，你的真实忍耐力暴露啦～",img:"https://via.placeholder.com/300x200?text=餐桌场景"},
+{num:4,title:"晚上躺在床上，突然想起一件白天没做好的事，你会？",options:["A. 越想越焦虑，翻来覆去睡不着","B. 告诉自己“明天再处理”，慢慢就忘了","C. 立刻记在手机备忘录里，然后安心睡觉"],tip:"💡 深夜的小烦恼，你是怎么化解的？",img:"https://via.placeholder.com/300x200?text=床上场景"},
+{num:5,title:"刷到一条让你很生气的朋友圈/微博，你会？",options:["A. 划过不看，眼不见心不烦","B. 心里骂两句，但不会评论或点赞","C. 忍不住写评论反驳，甚至转发吐槽"],tip:"💡 你的情绪“灭火”速度有多快？",img:"https://via.placeholder.com/300x200?text=手机场景"},
+{num:6,title:"计划好的旅行突然被取消，你的心情更接近？",options:["A. 超级失落，好几天都提不起劲","B. 有点可惜，但想着“下次再去”也不错","C. 立刻查新攻略，换个地方出发"],tip:"💡 面对突发变化，你是应变小能手吗？",img:"https://via.placeholder.com/300x200?text=旅行场景"},
+{num:7,title:"看到别人朋友圈里的“完美生活”，你会？",options:["A. 有点羡慕，甚至觉得自己不如别人","B. 点个赞，心里想“每个人都有自己的节奏”","C. 评论“太厉害啦”，然后也开始规划自己的小目标"],tip:"💡 别人的光芒，对你是激励还是压力？",img:"https://via.placeholder.com/300x200?text=朋友圈场景"},
+{num:8,title:"如果你是一只小动物，你更想当？",options:["A. 窝里的猫，晒晒太阳睡睡觉","B. 院子里的狗，偶尔遛弯偶尔发呆","C. 天上的鸟，想去哪儿就去哪儿"],tip:"💡 小动物的选择，藏着你的内心渴望～",img:"https://via.placeholder.com/300x200?text=动物场景"},
+{num:9,title:"工作/学习时突然走神，你会？",options:["A. 顺着思绪飘一会儿，等反应过来已经过去半小时","B. 轻轻拍自己一下，拉回注意力继续做","C. 干脆停下来，先玩10分钟再重新开始"],tip:"💡 走神时刻，你的专注力“回魂”速度？",img:"https://via.placeholder.com/300x200?text=书桌场景"},
+{num:10,title:"别人夸你“做得真好”，你的第一反应是？",options:["A. 有点不好意思，心里想“其实没那么好”","B. 笑着说“谢谢，你也很棒呀”","C. 大方承认“是啊，我花了挺多心思的”"],tip:"💡 面对赞美，你是坦然接受还是悄悄害羞？",img:"https://via.placeholder.com/300x200?text=对话场景"}
+];
+
+// 获取当前关卡
+const urlParams = new URLSearchParams(window.location.search);
+const currentNum = parseInt(urlParams.get('num')) || 1;
+const currentQ = questions.find(q => q.num === currentNum);
+
+// 渲染题目
+document.getElementById('level').textContent = `📌 第${currentQ.num}关 / 共10关`;
+document.getElementById('question').textContent = currentQ.title;
+document.getElementById('tip').textContent = currentQ.tip;
+document.getElementById('illustration').src = currentQ.img;
+const optionsEl = document.getElementById('options');
+optionsEl.innerHTML = currentQ.options.map(opt => `<div class="option" onclick="selectOption(this,'${opt[0]}')"><div class="option-circle"></div><div class="option-text">${opt}</div></div>`).join('');
+
+// 选项交互
+let selected = null;
+function selectOption(el, val) {
+document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+el.classList.add('selected');
+selected = val;
+document.getElementById('tip').classList.add('show');
+document.getElementById('nextBtn').classList.add('active');
+// 存储答案
+let answers = JSON.parse(localStorage.getItem('psychAnswers')) || [];
+answers[currentNum-1] = val;
+localStorage.setItem('psychAnswers', JSON.stringify(answers));
+}
+function resetOption() {
+document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+document.getElementById('tip').classList.remove('show');
+document.getElementById('nextBtn').classList.remove('active');
+selected = null;
+}
+function goNext() {
+if(currentNum < 10) location.href = `question.html?num=${currentNum+1}`;
+else location.href = 'result.html';
+}
+</script>
+</body>
+</html>

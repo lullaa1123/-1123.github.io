@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的情绪特质结果</title>
+<style>
+body{margin:0;padding:16px 20px;font-family:"PingFang SC",sans-serif;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;}
+.result-header{text-align:center;margin:24px 0;}
+.result-icon{font-size:36px;margin-bottom:8px;}
+.result-title{font-size:26px;font-weight:bold;color:#333;}
+.illustration{width:200px;height:200px;margin-bottom:24px;animation:float 3s infinite;}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-5px);}100%{transform:translateY(0);}}
+.result-card{width:100%;background:#fff;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,0.05);padding:16px;margin-bottom:24px;}
+.result-desc{font-size:16px;color:#666;line-height:1.6;margin:0;}
+.tags{display:flex;gap:8px;justify-content:center;margin-bottom:32px;flex-wrap:wrap;}
+.tag{padding:6px 12px;border-radius:20px;color:#fff;font-size:14px;}
+.btn-group{display:flex;gap:16px;width:100%;margin-bottom:24px;}
+.btn{flex:1;height:44px;border-radius:22px;font-size:16px;border:none;cursor:pointer;}
+.restart-btn{background:#fff;border:1px solid #DDD;color:#999;}
+.share-btn{color:#fff;font-weight:bold;}
+.btn:active{transform:scale(0.95);}
+.footer{font-size:12px;color:#CCC;text-align:center;}
+</style>
+</head>
+<body>
+<div class="result-header">
+<div class="result-icon" id="resultIcon">😴</div>
+<div class="result-title" id="resultTitle">你的情绪特质：佛系随缘派</div>
+</div>
+<div class="illustration">
+<img id="resultImg" src="https://via.placeholder.com/200x200?text=佛系插画" alt="人格插画">
+</div>
+<div class="result-card">
+<p class="result-desc" id="resultDesc">你是个心态超放松的人！不纠结小事，懂得顺其自然，面对压力能快速“躺平”调节。但偶尔也可以多给自己一点目标感，说不定会有意外惊喜～</p>
+</div>
+<div class="tags" id="tags">
+<div class="tag" style="background:#999;">#佛系随缘</div>
+<div class="tag" style="background:#999;">#情绪稳定</div>
+<div class="tag" style="background:#999;">#慢节奏生活</div>
+</div>
+<div class="btn-group">
+<button class="btn restart-btn" onclick="location.href='index.html'">重新闯关</button>
+<button class="btn share-btn" id="shareBtn" style="background:#999;" onclick="alert('分享功能已触发，可对接微信分享API')">分享结果</button>
+</div>
+<div class="footer">长按保存报告 | 转发朋友，一起测测情绪小特质</div>
+
+<script>
+// 计算结果
+const answers = JSON.parse(localStorage.getItem('psychAnswers')) || [];
+let scores = {佛系:0,平衡:0,行动:0};
+answers.forEach(a => {
+if(a==='A') scores.佛系++;
+else if(a==='B') scores.平衡++;
+else if(a==='C') scores.行动++;
+});
+const maxScore = Math.max(...Object.values(scores));
+const personality = scores.佛系===maxScore?'佛系随缘派':scores.平衡===maxScore?'平衡通透派':'积极行动派';
+
+// 结果配置
+const config = {
+'佛系随缘派':{
+icon:'😴',
+img:'https://via.placeholder.com/200x200?text=佛系插画

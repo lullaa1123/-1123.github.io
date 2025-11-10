@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>趣味心理大闯关</title>
+<style>
+body{margin:0;padding:0;font-family:"PingFang SC",sans-serif;background:linear-gradient(#FFF5F7,#FFFFFF);height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.icon{font-size:48px;margin-bottom:16px;}
+.title{font-size:28px;font-weight:bold;color:#333;margin-bottom:8px;}
+.subtitle{font-size:16px;color:#666;margin-bottom:48px;}
+.guide{font-size:14px;color:#999;margin-bottom:64px;}
+.start-btn{width:150px;height:50px;border-radius:25px;background:linear-gradient(#FF6B8B,#FF85A2);color:#fff;border:none;font-size:18px;font-weight:bold;cursor:pointer;animation:breath 3s infinite;}
+@keyframes breath{0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+.start-btn:active{transform:scale(0.95);}
+.footer{position:absolute;bottom:32px;font-size:12px;color:#CCC;}
+</style>
+</head>
+<body>
+<div class="icon">😉</div>
+<div class="title">趣味心理大闯关</div>
+<div class="subtitle">10道题解锁你的情绪小特质</div>
+<div class="guide">轻松答题，发现更懂自己的小秘密～</div>
+<button class="start-btn" onclick="location.href='question.html?num=1'">开启闯关</button>
+<div class="footer">测试仅供娱乐，放松心情来答题呀～</div>
+</body>
+</html>
